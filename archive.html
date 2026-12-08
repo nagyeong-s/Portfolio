@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagyeong Lee - Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main Navigation">
+            <!-- menu -->
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="archive.html">Archive</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <img src="egg.jpg" alt="" class="egg-background archive-egg" aria-hidden="true">
+
+        <h1 class="page-title">ARCHIVE</h1>
+
+        <!-- links-->
+        <div class="archive-grid">
+            <a href="project1.html"><img src="work1.jpg" alt="Bloom Project"></a>
+            <a href="project3.html"><img src="bookshelves.jpg" alt="Moving Bookshelves in the Marriott Library, pencil concept sketch"></a>
+            <a href="project5.html"><img src="work5.jpg" alt="Plastic Bottle Light Study"></a>
+            <!-- 영상 작품: 마우스를 올리면 미리보기 재생, 클릭하면 상세페이지 -->
+            <a href="project6.html" class="video-thumb">
+                <video src="sony_preview.mp4" poster="sony_poster.jpg" muted playsinline preload="none" aria-label="Only Captured, Sony spec ad preview"></video>
+                <span class="video-badge">▶ VIDEO</span>
+            </a>
+        </div>
+    </main>
+    <script src="video-preview.js"></script>
+</body>
+</html>

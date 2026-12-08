@@ -1,0 +1,329 @@
+/* --- style.css--- */
+/* --- Global Resets & Typography --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 4rem;
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- Custom Theme (For About & Contact Pages) --- */
+body.custom-theme {
+    background-color: #C57CD7; 
+    color: #E2F44E; 
+}
+
+body.custom-theme nav a, 
+body.custom-theme a {
+    color: #E2F44E;
+}
+
+body.custom-theme nav a.active {
+    color: #000000;
+}
+
+body.custom-theme nav a:hover, 
+body.custom-theme nav a:focus, 
+body.custom-theme nav a:active, 
+body.custom-theme a:hover, 
+body.custom-theme a:active {
+    color: #000000 !important; 
+    opacity: 1;
+}
+
+body.custom-theme .page-title {
+    border-top: 4px solid #E2F44E;
+    border-bottom: 4px solid #E2F44E;
+    padding: 0.5rem 0;
+    display: table; 
+    margin: 10rem auto 4rem auto; 
+}
+
+/* --- Navigation --- */
+header {
+    max-width: 1200px; 
+    margin: 0 auto 3rem auto; 
+    position: relative;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.5rem; 
+}
+
+nav a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.95rem; 
+    font-weight: bold;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+nav a:hover, nav a:focus, nav a:active {
+    color: #FF0000; 
+}
+
+/* --- Layout Containers --- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* --- Home Page Specifics --- */
+.home-container {
+    position: relative;
+    display: block; 
+    padding-top: 12rem; 
+    min-height: 160vh; 
+}
+
+/* 계란 배경 이미지 공통 (스크롤 시 화면 중앙에 고정) */
+.egg-background {
+    position: fixed; 
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 680px; 
+    max-width: none; 
+    z-index: -1; 
+    pointer-events: none; 
+}
+
+.egg-background.archive-egg {
+    top: 50%; 
+    width: 800px; 
+    opacity: 0.8;
+}
+
+/* 스크롤할 때 글자가 화면 따라 내려오는 효과 (Sticky) */
+.home-title {
+    position: sticky; 
+    top: 6rem; 
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    z-index: 50; 
+    margin: 0 auto;
+}
+
+.home-title span {
+    text-decoration: underline;
+}
+
+/* 홈페이지 사진 갤러리 (4열) */
+.home-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 1.5rem;
+    width: 100%;
+    z-index: 10;
+    margin-top: 25rem; 
+    position: relative;
+}
+
+.home-gallery img,
+.home-gallery video {
+    display: block;
+    width: 100%; 
+    aspect-ratio: 3 / 4; 
+    object-fit: cover; 
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+    background-color: #fff; 
+}
+
+.home-gallery img:hover,
+.home-gallery video:hover {
+    transform: scale(1.05);
+}
+
+/* 하단 문구 텍스트 스타일 */
+.home-footer-text {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #000000;
+    margin-top: 15rem; 
+    padding-bottom: 4rem; 
+    position: relative;
+    z-index: 10;
+}
+
+/* --- Archive & Detail Pages --- */
+.page-title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 2rem 0 4rem 0;
+}
+
+/* 아카이브 페이지 갤러리 (3열) */
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2rem;
+    max-width: 1000px; 
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.archive-grid img,
+.archive-grid video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3; 
+    object-fit: cover;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+}
+
+.archive-grid img:hover,
+.archive-grid video:hover {
+    transform: scale(1.03);
+}
+/* --- Video Thumbnails (마우스 올리면 미리보기 재생) --- */
+.video-thumb {
+    position: relative;
+    display: block;
+}
+
+.video-thumb video {
+    object-fit: cover;
+    background-color: #000;
+}
+
+.video-badge {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+/* --- About: 매거진(Editorial) 레이아웃 --- */
+.about-editorial {
+    max-width: 1088px;
+    margin: 6rem auto 6rem auto;
+}
+
+/* 제목: 양옆으로 꽉 찬 위아래 노란 선 */
+.about-title {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    border-top: 4px solid #E2F44E;
+    border-bottom: 4px solid #E2F44E;
+    padding: 0.6rem 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 4.5rem;
+    margin-top: 3.5rem;
+}
+
+/* 사진: 노란 선 테두리가 살짝 떨어져서 둘러쌈 */
+.about-photo {
+    margin: 0;
+}
+
+.about-photo-frame {
+    display: block;
+    width: 220px;
+    outline: 4px solid #E2F44E;
+    outline-offset: 8px;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.about-photo figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid #E2F44E;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.9;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.about-text p {
+    margin: 0;
+}
+
+.about-why {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+/* 소개글 두 단 */
+.about-body {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    column-count: 2;
+    column-gap: 3rem;
+}
+
+/* 화면이 좁으면 세로로 쌓고 한 단으로 */
+@media (max-width: 800px) {
+    .about-editorial {
+        margin-top: 3rem;
+    }
+    .about-title {
+        font-size: 2.2rem;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .about-photo-frame {
+        width: min(220px, 70%);
+    }
+    .about-photo figcaption {
+        width: min(220px, 70%);
+    }
+    .about-why {
+        font-size: 3.2rem;
+    }
+    .about-body {
+        column-count: 1;
+    }
+}
